@@ -1,0 +1,12 @@
+/* gui/components/particle/floating_label_line_edit.qss */
+
+#floatingLine {
+    background-color: {background};
+    padding-top: 5px;
+    border: 1px solid {border};
+    border-radius: 6px;
+}
+
+#floatingLine:focus {
+    border: 1px solid {highlight};
+}

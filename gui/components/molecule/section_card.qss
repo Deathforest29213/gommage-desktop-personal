@@ -1,0 +1,32 @@
+/* gui/components/molecule/section_card.qss */
+
+QFrame[role="surface"] {
+    background: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 {card_top},
+        stop:0.55 {card_mid},
+        stop:1 {card_bottom}
+    );
+    border-radius: {radius_lg}px;
+    border: 1px solid {card_border};
+}
+
+QFrame[role="surface"] > QWidget {
+    background: transparent;
+}
+
+#sectionCardBody {
+    background: transparent;
+}
+
+#heading {
+    font-size: {font_heading}px;
+    font-weight: {weight_semibold};
+    color: {text_primary};
+}
+
+#subtitle {
+    color: {text_muted};
+    font-size: {font_base}px;
+    font-weight: {weight_regular};
+}

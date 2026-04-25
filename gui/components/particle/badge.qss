@@ -1,0 +1,21 @@
+/* gui/components/particle/badge.qss */
+
+Badge[type="muted"] {
+    background-color: {badge_muted_bg};
+    color: {badge_muted_text};
+}
+
+Badge[type="success"] {
+    background-color: {badge_success_bg};
+    color: {badge_success_text};
+}
+
+Badge[type="warning"] {
+    background-color: {badge_warning_bg};
+    color: {badge_warning_text};
+}
+
+Badge[type="danger"] {
+    background-color: {badge_danger_bg};
+    color: {badge_danger_text};
+}

@@ -1,0 +1,51 @@
+LICENCIA DE USO DE SOFTWARE – XIRAMED DESKTOP
+Versión: 1.0
+Titular: Xiramed SpA
+Fecha: 8 de noviembre de 2025
+
+1. OBJETO DEL CONTRATO
+El presente documento constituye un acuerdo legal entre Xiramed SpA (en adelante, “el Licenciante”) y la entidad o persona que adquiere una suscripción del software Xiramed Desktop (en adelante, “el Licenciatario”).
+Mediante la aceptación de esta licencia, el Licenciatario obtiene un derecho no exclusivo, intransferible y limitado para usar el software conforme a los términos establecidos a continuación.
+
+2. ALCANCE DE LA LICENCIA
+- La licencia se otorga por suscripción y por negocio o establecimiento, con una cantidad variable de activaciones definidas en el contrato o plan suscrito.
+- El software podrá instalarse únicamente en los dispositivos autorizados bajo dicha suscripción.
+- El uso está permitido exclusivamente para fines internos del establecimiento médico, veterinario o afín que haya contratado la licencia.
+
+3. PROPIEDAD INTELECTUAL
+El software Xiramed Desktop, su código fuente, diseño, documentación y marcas asociadas son propiedad exclusiva de Xiramed SpA.
+Esta licencia no transfiere ningún derecho de propiedad intelectual sobre el software, sino únicamente los derechos limitados de uso descritos.
+
+4. RESTRICCIONES
+El Licenciatario no podrá, salvo autorización expresa y por escrito de Xiramed SpA:
+- Copiar, modificar o crear obras derivadas del software.
+- Desensamblar, descompilar o realizar ingeniería inversa.
+- Ceder, revender, sublicenciar o distribuir el software o sus claves de activación.
+- Utilizar el software de manera que contravenga las leyes vigentes o los términos del presente acuerdo.
+
+5. ACTIVACIÓN Y CONTROL DE LICENCIA
+Cada licencia está asociada a un identificador único de negocio y puede incluir un número máximo de dispositivos activos simultáneamente.
+El sistema podrá requerir conexión periódica a Internet para validar el estado de la suscripción o de las activaciones.
+Xiramed SpA se reserva el derecho de suspender o revocar licencias que incumplan estos términos.
+
+6. VIGENCIA Y TERMINACIÓN
+La licencia permanecerá vigente mientras la suscripción esté activa y al día en sus pagos.
+En caso de incumplimiento de los términos, Xiramed SpA podrá revocar la licencia sin reembolso.
+El Licenciatario deberá desinstalar el software y eliminar cualquier copia existente al término de la suscripción.
+
+7. GARANTÍAS Y RESPONSABILIDAD
+El software se entrega “tal cual”, sin garantía expresa o implícita de funcionamiento ininterrumpido o libre de errores.
+En ningún caso Xiramed SpA será responsable por daños directos, indirectos, incidentales o consecuenciales derivados del uso o imposibilidad de uso del software.
+
+8. SOPORTE TÉCNICO
+Durante la vigencia de la suscripción, el Licenciatario tendrá derecho al soporte técnico y actualizaciones definidas en el plan contratado.
+Xiramed SpA podrá ofrecer mejoras o nuevas versiones como parte de los servicios asociados o bajo planes adicionales.
+
+9. LEGISLACIÓN Y JURISDICCIÓN
+Este acuerdo se rige por las leyes de la República de Chile, y cualquier controversia será resuelta ante los tribunales ordinarios de justicia de Santiago.
+
+10. ACEPTACIÓN
+Al instalar, activar o utilizar el software Xiramed Desktop, el Licenciatario declara haber leído, comprendido y aceptado íntegramente los términos de la presente licencia.
+
+Xiramed Desktop
+Copyright (c) 2025 Xiramed SpA. Todos los derechos reservados.

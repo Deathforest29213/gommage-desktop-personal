@@ -1,0 +1,82 @@
+/* gui/tabs/expired_tab.qss */
+
+QWidget#Vencimientos {
+    background: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 {backdrop_top},
+        stop:1 {backdrop_bottom}
+    );
+}
+
+#expiredFiltersRow {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:1,
+        stop:0 {row_top},
+        stop:1 {row_bottom}
+    );
+    border-radius: {radius_md}px;
+    border: 1px solid {row_border};
+}
+
+QLineEdit#expiredSearchInput,
+QComboBox#expiredFilterCombo {
+    background: {input_bg};
+    border: 1px solid {input_border};
+    border-radius: {radius_md}px;
+    padding: 8px 12px;
+    color: {text_primary};
+}
+
+QLineEdit#expiredSearchInput:focus {
+    border-color: {accent};
+}
+
+QComboBox#expiredFilterCombo::drop-down {
+    border: none;
+    width: 24px;
+}
+
+QLabel#expiredStatusLabel {
+    color: {text_muted};
+    font-size: 12px;
+}
+
+#expired_table {
+    background: {table_bg};
+    border: 1px solid {table_border};
+    border-radius: {radius_md}px;
+    gridline-color: {gridline};
+    alternate-background-color: {alternate};
+}
+
+#expired_table::item {
+    padding: 6px;
+}
+
+#expired_table QHeaderView::section {
+    background: {header_bg};
+    border: none;
+    padding: 6px 10px;
+    font-weight: {typography_weight_medium};
+}
+
+#expiredEmptyState {
+    background: {table_bg};
+    border: 1px solid {table_border};
+    border-radius: {radius_md}px;
+}
+
+#expiredEmptyText {
+    color: {text_muted};
+    font-weight: {typography_weight_medium};
+    padding: 0 24px 12px 24px;
+}
+
+#expiredEmptyIcon {
+    min-height: 52px;
+}
+
+#expiredFooter {
+    background: transparent;
+    border: none;
+}

@@ -1,0 +1,26 @@
+/* gui/components/particle/loading_button.qss */
+
+QPushButton#loadingButton {
+    background-color: {accent};
+    color: {text_on_accent};
+    border-radius: {radius_md}px;
+    padding: 8px 16px;
+    border: 1px solid {accent_border};
+    font-weight: {typography_weight_medium};
+}
+
+QPushButton#loadingButton:hover {
+    background-color: {accent_hover};
+    border-color: {accent_hover};
+}
+
+QPushButton#loadingButton:pressed {
+    background-color: {accent_pressed};
+    border-color: {accent_pressed};
+}
+
+QPushButton#loadingButton:disabled {
+    background-color: {disabled_bg};
+    color: {disabled_text};
+    border-color: {disabled_border};
+}

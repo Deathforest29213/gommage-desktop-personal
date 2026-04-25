@@ -1,0 +1,102 @@
+/* gui/components/particle/button.qss */
+
+QPushButton#appButton {
+    border-radius: {radius_md}px;
+    padding: 8px 16px;
+    font-weight: {weight_medium};
+}
+
+QPushButton#appButton[variant="primary"] {
+    background-color: {accent};
+    color: {text_on_accent};
+    border: 1px solid {accent_border};
+}
+
+QPushButton#appButton[variant="primary"]:hover {
+    background-color: {accent_hover};
+    border-color: {accent_hover};
+}
+
+QPushButton#appButton[variant="primary"]:pressed {
+    background-color: {accent_pressed};
+    border-color: {accent_pressed};
+}
+
+QPushButton#appButton[variant="primary"]:disabled {
+    background-color: {disabled_bg};
+    color: {disabled_text};
+    border-color: {disabled_bg};
+}
+
+QPushButton#appButton[variant="secondary"] {
+    background: transparent;
+    color: {text_primary};
+    border: 1px solid {border_subtle};
+}
+
+QPushButton#appButton[variant="secondary"]:hover {
+    background: {accent_soft};
+    color: {accent_pressed_text};
+}
+
+QPushButton#appButton[variant="secondary"]:disabled {
+    border-color: {border_subtle};
+    color: {disabled_text};
+}
+
+QPushButton#appButton[variant="tertiary"] {
+    background: transparent;
+    color: {text_secondary};
+    border: none;
+    border-radius: {radius_sm}px;
+    padding: 6px 12px;
+}
+
+QPushButton#appButton[variant="tertiary"]:hover {
+    background: {accent_soft};
+    color: {text_primary};
+}
+
+QPushButton#appButton[variant="tertiary"]:pressed {
+    background: {accent_hover};
+    color: {text_on_accent};
+}
+
+QPushButton#appButton[variant="tertiary"]:disabled {
+    color: {disabled_text};
+}
+
+/* Compact variant for pagination buttons (inactive state) */
+QPushButton#appButton[variant="compact"] {
+    background: transparent;
+    color: {text_primary};
+    border: 1px solid {border_subtle};
+    border-radius: {radius_sm}px;
+    padding: 0;
+    font-weight: {weight_medium};
+}
+
+QPushButton#appButton[variant="compact"]:hover {
+    background: {accent_soft};
+    color: {accent_pressed_text};
+}
+
+QPushButton#appButton[variant="compact"]:disabled {
+    border-color: {border_subtle};
+    color: {disabled_text};
+}
+
+/* Compact Active variant for current page button */
+QPushButton#appButton[variant="compact_active"] {
+    background-color: {accent};
+    color: {text_on_accent};
+    border: 1px solid {accent_border};
+    border-radius: {radius_sm}px;
+    padding: 0;
+    font-weight: {weight_medium};
+}
+
+QPushButton#appButton[variant="compact_active"]:hover {
+    background-color: {accent_hover};
+    border-color: {accent_hover};
+}

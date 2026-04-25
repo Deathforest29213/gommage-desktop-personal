@@ -1,0 +1,12 @@
+.env
+__pycache__
+build
+.idea
+main2.dist
+main2.build
+seed.py
+mock.py
+mock2.py
+generated_models.py
+dist
+nuitka-crash-report.xml

@@ -1,0 +1,148 @@
+/* gui/tabs/profile_tab.qss */
+
+QWidget#Perfil {
+    background: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 {backdrop_top},
+        stop:1 {backdrop_bottom}
+    );
+}
+
+#profileHeroFrame {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:1,
+        stop:0 {accent_soft},
+        stop:0.45 {hero_top},
+        stop:1 {hero_bottom}
+    );
+    border-radius: {radius_lg}px;
+    border: 1px solid {hero_border};
+}
+
+#profileLicenseFrame, #profileRoleFrame, #profileEmailFrame {
+    background: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 {info_top},
+        stop:0.6 {info_mid},
+        stop:1 {info_bottom}
+    );
+    border-radius: {radius_md}px;
+    border: 1px solid {info_border};
+}
+
+#profileAvatarCircle {
+    background-color: {avatar_bg};
+    color: {text_primary};
+    border-radius: 25px;
+    border: 1px solid {avatar_border};
+    font-weight: {typography_weight_semibold};
+    font-size: {typography_heading}px;
+}
+
+#profileLicenseStatus {
+    background-color: {status_bg};
+    border: 1px solid {status_border};
+    border-radius: {radius_md}px;
+}
+
+#profileLicenseStatusText {
+    color: {status_fg};
+    font-weight: {typography_weight_medium};
+}
+
+#profileCopyEmailButton {
+    background-color: {copy_bg};
+    border: 1px solid {copy_border};
+    border-radius: {radius_md}px;
+    color: {text_secondary};
+    padding: 6px 14px;
+    font-weight: {typography_weight_medium};
+}
+
+#profileCopyEmailButton:hover {
+    background-color: {accent};
+    border-color: {copy_hover_border};
+    color: {text_on_accent};
+}
+
+#profileCopyEmailButton:pressed {
+    background-color: {accent_pressed};
+    border-color: {accent_pressed_border};
+}
+
+#profileAnalyticsFrame[variant="profileAnalytics"] {
+    background-color: {info_mid};
+    border-radius: {radius_lg}px;
+    border: 1px solid {info_border};
+}
+
+#profileAnalyticsFrame QLabel[variant="profileAnalyticsBadge"] {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background-color: {copy_bg};
+    color: {text_secondary};
+    font-weight: {typography_weight_medium};
+    font-size: 11px;
+}
+
+#profileAnalyticsFrame QLabel[variant="profileAnalyticsUpdated"] {
+    color: {text_secondary};
+    font-size: 11px;
+}
+
+#profileAnalyticsFrame QFrame[variant="profileAnalyticsHero"] {
+    background: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 {hero_top},
+        stop:1 {hero_bottom}
+    );
+    border-radius: {radius_md}px;
+    border: 1px solid {hero_border};
+}
+
+#profileAnalyticsFrame QLabel[variant="profileAnalyticsTitle"] {
+    color: {text_primary};
+    font-weight: {typography_weight_semibold};
+    font-size: 14px;
+}
+
+#profileAnalyticsFrame QLabel[variant="profileAnalyticsSubtitle"] {
+    color: {text_secondary};
+    font-size: 11px;
+}
+
+#profileAnalyticsFrame QFrame[variant="profileAnalyticsStatLarge"] {
+    background-color: {info_top};
+    border-radius: {radius_md}px;
+    border: 1px solid {info_border};
+    padding: 10px 14px;
+}
+
+#profileAnalyticsFrame QLabel[variant="profileAnalyticsStatLabel"] {
+    color: {text_secondary};
+    font-size: 11px;
+}
+
+#profileAnalyticsFrame QLabel[variant="profileAnalyticsStatValue"] {
+    color: {accent};
+    font-weight: {typography_weight_semibold};
+    font-size: 18px;
+}
+
+#profileAnalyticsFrame QFrame[variant="profileAnalyticsStatSmall"] {
+    background-color: {info_top};
+    border-radius: {radius_md}px;
+    border: 1px solid {info_border};
+    padding: 8px 12px;
+}
+
+#profileAnalyticsFrame QLabel[variant="profileAnalyticsKpiLabel"] {
+    color: {text_secondary};
+    font-size: 11px;
+}
+
+#profileAnalyticsFrame QLabel[variant="profileAnalyticsKpiValue"] {
+    color: {text_primary};
+    font-weight: {typography_weight_semibold};
+    font-size: 14px;
+}

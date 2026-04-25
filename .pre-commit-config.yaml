@@ -1,0 +1,41 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: check-merge-conflict
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.12.12
+    hooks:
+      - id: ruff-check
+        args: [ "--fix" ]
+      - id: ruff-format
+
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.17.1
+    hooks:
+      - id: mypy
+        args: [ ".", "--config-file", "mypy.ini" ]
+        pass_filenames: false
+        additional_dependencies:
+          - marshmallow>=3.1
+          - opencv-python-headless>=4.8
+          - openpyxl-stubs
+          - pydantic>=2
+          - pydantic-settings>=2
+          - PySide6-stubs
+          - pyzbar
+          - requests
+          - types-peewee
+          - types-Pillow
+          - types-python-dateutil
+          - types-requests
+          - typing-extensions>=4.9
+
+default_stages: [ pre-commit ]
+ci:
+  autofix_prs: true
+  autofix_commit_msg: "chore(pre-commit.ci): auto fixes"
+  skip: [ ]

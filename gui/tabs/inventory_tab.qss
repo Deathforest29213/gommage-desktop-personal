@@ -1,0 +1,336 @@
+/* gui/tabs/inventory_tab.qss */
+
+#inventoryToggleRow {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:0,
+        stop:0 {toggle_top},
+        stop:1 {toggle_bottom}
+    );
+    border-radius: {radius_md}px;
+    border: 1px solid {toggle_border};
+}
+
+#inventoryViewInventoryButton, #inventoryViewLotsButton {
+    background: transparent;
+    border: 1px solid {toggle_border_line};
+    border-radius: {radius_md}px;
+    color: {text_secondary};
+    padding: 6px 18px;
+    font-weight: {typography_weight_medium};
+}
+
+#inventoryViewInventoryButton:hover, #inventoryViewLotsButton:hover {
+    background: {accent_soft};
+    color: {accent_pressed};
+}
+
+#inventoryViewInventoryButton:checked, #inventoryViewLotsButton:checked {
+    background: {accent};
+    color: {text_on_accent};
+    border-color: {accent_border};
+}
+
+#inventoryViewInventoryButton:checked:hover, #inventoryViewLotsButton:checked:hover {
+    background: {accent_hover};
+    border-color: {accent_hover};
+}
+
+#inventoryViewInventoryButton:checked:pressed, #inventoryViewLotsButton:checked:pressed {
+    background: {accent_pressed};
+    border-color: {accent_pressed};
+}
+
+#inventoryAlertFilterLabel {
+    color: {text_muted};
+    font-weight: {typography_weight_medium};
+    padding-left: 4px;
+}
+
+#inventoryAlertFilter {
+    padding: 6px 24px 6px 14px;
+    background: {input_bg};
+    border: 1px solid {filters_border};
+    border-radius: {radius_md}px;
+    color: {text_primary};
+}
+
+#inventoryAlertFilter:hover {
+    border-color: {toggle_border_line};
+}
+
+#inventoryAlertFilter:focus {
+    border-color: {accent};
+}
+
+#inventoryAlertFilter::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 18px;
+    border: none;
+    background: transparent;
+}
+
+#inventoryAlertFilter::down-arrow {
+    image: url({inventory_chevron_icon});
+    width: 12px;
+    height: 8px;
+    margin-right: 6px;
+}
+
+#inventoryFiltersRow {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:1,
+        stop:0 {filters_top},
+        stop:1 {filters_bottom}
+    );
+    border-radius: {radius_md}px;
+    border: 1px solid {filters_border};
+}
+
+#inventoryDetailCard QLabel {
+    color: {text_primary};
+}
+
+#inventoryDetailCard #subtitle {
+    color: {text_secondary};
+}
+
+#inventoryDetailSummary {
+    color: {text_primary};
+    font-weight: {typography_weight_medium};
+}
+
+#inventoryDetailCard QLabel[role="metric-label"] {
+    color: {text_secondary};
+    font-weight: {typography_weight_medium};
+}
+
+#inventoryDetailCard QLabel[role="metric-value"] {
+    color: {text_primary};
+}
+
+#inventoryDetailManagementActions QPushButton#appButton[variant="secondary"] {
+    padding: 6px 12px;
+}
+
+#inventoryDetailActions QPushButton#appButton[variant="secondary"] {
+    padding: 6px 10px;
+}
+
+#inventoryDetailActions QPushButton#appButton[variant="primary"] {
+    padding: 8px 12px;
+}
+
+#inventoryDetailActions QPushButton#appButton[variant="tertiary"] {
+    padding: 4px 8px;
+}
+
+#inventoryAggregateTable, #inventoryLotsTable {
+    background: {table_bg};
+    border: 1px solid {table_border};
+    border-radius: {radius_md}px;
+    gridline-color: {gridline};
+    alternate-background-color: {alternate};
+}
+
+#inventoryAggregateTable QHeaderView::section, #inventoryLotsTable QHeaderView::section {
+    background: {header_bg};
+    border: none;
+    padding: 6px 10px;
+    font-weight: {typography_weight_medium};
+}
+
+#inventorySummaryLabel {
+    color: {text_muted};
+    font-weight: {typography_weight_medium};
+}
+
+#inventoryAggregateTable::item, #inventoryLotsTable::item {
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+#inventoryEmptyState {
+    background: {table_bg};
+    border: 1px solid {table_border};
+    border-radius: {radius_md}px;
+}
+
+#inventoryEmptyText {
+    color: {text_secondary};
+    font-weight: {typography_weight_medium};
+    padding: 0 24px 12px 24px;
+}
+
+#inventoryEmptyIcon {
+    min-height: 52px;
+}
+
+/* Edit Lot Modal */
+#inventoryEditLotHeaderBar[variant="filtersBar"] {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:1,
+        stop:0 {pill_outer_top},
+        stop:1 {pill_outer_bottom}
+    );
+    border: 1px solid {pill_outer_border};
+    border-radius: {radius_lg}px;
+}
+
+#inventoryEditLotHeaderBar QLabel {
+    color: {text_primary};
+    font-weight: {typography_weight_medium};
+    font-size: 13px;
+}
+
+#inventoryEditLotFieldLabel {
+    color: {text_muted};
+    font-size: 12px;
+}
+
+#inventoryEditLotLocation {
+    background-color: {input_bg};
+    border: 1px solid {pill_outer_border};
+    border-radius: {radius_md}px;
+    padding: 6px 12px;
+    color: {text_primary};
+}
+
+#inventoryEditLotLocation:focus {
+    border-color: {accent};
+}
+
+#inventoryEditLotLocation::drop-down {
+    border: none;
+    width: 24px;
+}
+
+/* Edit Modal Unified Panel */
+#inventoryEditLotPanel {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:1,
+        stop:0 {pill_outer_top},
+        stop:1 {pill_outer_bottom}
+    );
+    border: 1px solid {pill_outer_border};
+    border-radius: {radius_lg}px;
+}
+
+#inventoryEditLotPanel QLabel {
+    color: {text_primary};
+}
+
+#inventoryEditLotSupplyName, #inventoryEditLotSupplySku {
+    color: {text_primary};
+    font-size: 13px;
+}
+
+#inventoryEditLotFieldLabel {
+    color: {text_muted};
+    font-size: 12px;
+}
+
+#inventoryEditLotQuantity {
+    background: {input_bg};
+    border-radius: 6px;
+    padding: 8px 12px;
+    color: {text_muted};
+    font-size: 14px;
+}
+
+/* Adjust Modal Unified Panel */
+#inventoryAdjustLotPanel {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:1,
+        stop:0 {pill_outer_top},
+        stop:1 {pill_outer_bottom}
+    );
+    border: 1px solid {pill_outer_border};
+    border-radius: {radius_lg}px;
+}
+
+#inventoryAdjustLotPanel QLabel {
+    color: {text_primary};
+}
+
+#inventoryAdjustLotSupplyName, #inventoryAdjustLotSupplySku {
+    color: {text_primary};
+    font-size: 13px;
+}
+
+#inventoryAdjustLotCurrentQty {
+    color: {text_primary};
+    font-size: 13px;
+}
+
+#inventoryAdjustLotFieldLabel {
+    color: {text_muted};
+    font-size: 12px;
+}
+
+/* Separators for both modals */
+#inventoryEditLotSeparator, #inventoryAdjustLotSeparator {
+    background-color: {toggle_top};
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   LOT SELECTION MODAL
+   ────────────────────────────────────────────────────────────────────────── */
+
+#lotSelectionTablePanel {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:1,
+        stop:0 {pill_outer_top},
+        stop:1 {pill_outer_bottom}
+    );
+    border: 1px solid {pill_outer_border};
+    border-radius: {radius_lg}px;
+}
+
+#lotSelectionTableHeader {
+    color: {text_primary};
+    font-weight: {typography_weight_medium};
+    font-size: 13px;
+}
+
+#lotSelectionTable {
+    background: {table_bg};
+    border: none;
+    border-radius: 0px 0px {radius_md}px {radius_md}px;
+    gridline-color: {gridline};
+    alternate-background-color: {alternate};
+}
+
+#lotSelectionTable QHeaderView::section {
+    background: {header_bg};
+    border: none;
+    padding: 6px 10px;
+    font-weight: {typography_weight_medium};
+}
+
+#lotSelectionTable::item {
+    padding: 8px 12px;
+}
+
+#lotSelectionTable::indicator {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+}
+
+#lotSelectionTable::indicator:unchecked {
+    border: 1px solid {row_border};
+    background-color: transparent;
+}
+
+#lotSelectionTable::indicator:checked {
+    border: none;
+    background-color: {accent};
+    image: url(assets/icons/checkmark.svg);
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#lotSelectionFooter {
+    background: transparent;
+}

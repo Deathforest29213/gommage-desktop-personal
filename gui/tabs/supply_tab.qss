@@ -1,0 +1,100 @@
+/* gui/tabs/supply_tab.qss */
+
+/* section: filters */
+#supplyFiltersRow {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:1,
+        stop:0 {row_top},
+        stop:1 {row_bottom}
+    );
+    border-radius: {radius_md}px;
+    border: 1px solid {row_border};
+}
+
+#supplyFiltersRow QLineEdit,
+#supplyFiltersRow QComboBox {
+    background: {input_bg};
+    border: 1px solid {input_border};
+    border-radius: {radius_md}px;
+    padding: 8px 12px;
+    color: {text_primary};
+}
+
+#supplyFiltersRow QLineEdit:focus,
+#supplyFiltersRow QComboBox:focus {
+    border-color: {accent};
+}
+
+#supplyFiltersRow QComboBox::drop-down {
+    border: none;
+    background: transparent;
+    width: 24px;
+}
+
+#supplyFiltersRow QComboBox::down-arrow {
+    image: url(assets/icons/chevron_down.svg);
+    width: 12px;
+    height: 8px;
+    margin-top: 2px;
+}
+
+/* section: table */
+QTableView#supply_table {
+    background: {table_bg};
+    border: 1px solid {table_border};
+    border-radius: {radius_md}px;
+    gridline-color: {gridline};
+    alternate-background-color: {alternate};
+}
+
+#supplyListStack {
+    background: {table_bg};
+    border: 1px solid {table_border};
+    border-radius: {radius_md}px;
+}
+
+QTableView#supply_table::item {
+    padding: 6px;
+}
+
+QTableView#supply_table QHeaderView::section {
+    background: {header_bg};
+    border: none;
+    border-bottom: 1px solid {row_border};
+    padding: 6px 10px;
+    font-weight: {typography_weight_medium};
+    color: {text_primary};
+}
+
+QPushButton#supplyModifyButton {
+    background: {accent};
+    border-radius: 16px;
+    border: 1px solid {accent};
+    color: {text_on_accent};
+    padding: 4px 10px;
+    min-width: 90px;
+    min-height: 30px;
+}
+
+QPushButton#supplyModifyButton:hover {
+    background: {accent_soft};
+    border-color: {accent_soft};
+    color: {text_on_accent};
+}
+
+QPushButton#supplyModifyButton:pressed {
+    background: {accent_pressed};
+    border-color: {accent_pressed};
+    color: {text_on_accent};
+}
+
+#supplyEmptyState {
+    background: transparent;
+    border: none;
+}
+
+QLabel#supplyEmptyText {
+    color: {text_secondary};
+    font-weight: {typography_weight_medium};
+    padding: 0 24px 12px 24px;
+}

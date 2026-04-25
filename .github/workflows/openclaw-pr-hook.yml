@@ -1,0 +1,124 @@
+name: OpenClaw PR Hook
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review:
+    types: [submitted]
+  pull_request_review_comment:
+    types: [created]
+  pull_request:
+    types: [opened, reopened, synchronize, review_requested]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  notify-openclaw:
+    if: github.event_name != 'push' && github.actor != 'dobby-bot-1'
+    runs-on: [self-hosted, linux, arm64, pi, hook]
+    steps:
+      - name: Send event to OpenClaw
+        run: |
+          set -euo pipefail
+
+          SHOULD_NOTIFY=false
+          EVENT="${{ github.event_name }}"
+
+          if [[ "$EVENT" == "issue_comment" ]]; then
+            IS_PR="${{ github.event.issue.pull_request != null }}"
+            if [[ "$IS_PR" == "true" ]]; then
+              BODY="${{ github.event.comment.body || '' }}"
+              PR_AUTHOR="${{ github.event.issue.user.login || '' }}"
+              if [[ "$PR_AUTHOR" == "dobby-bot-1" ]] || [[ "$BODY" == *"@dobby-bot-1"* ]]; then
+                SHOULD_NOTIFY=true
+              fi
+            else
+              SHOULD_NOTIFY=true
+            fi
+          elif [[ "$EVENT" == "pull_request" ]]; then
+            ACTION="${{ github.event.action }}"
+            PR_AUTHOR="${{ github.event.pull_request.user.login || '' }}"
+            REQ_REVIEWER="${{ github.event.requested_reviewer.login || '' }}"
+            if [[ "$PR_AUTHOR" == "dobby-bot-1" ]] || { [[ "$ACTION" == "review_requested" ]] && [[ "$REQ_REVIEWER" == "dobby-bot-1" ]]; }; then
+              SHOULD_NOTIFY=true
+            fi
+          elif [[ "$EVENT" == "pull_request_review" ]]; then
+            BODY="${{ github.event.review.body || '' }}"
+            PR_AUTHOR="${{ github.event.pull_request.user.login || '' }}"
+            if [[ "$PR_AUTHOR" == "dobby-bot-1" ]] || [[ "$BODY" == *"@dobby-bot-1"* ]]; then
+              SHOULD_NOTIFY=true
+            fi
+          elif [[ "$EVENT" == "pull_request_review_comment" ]]; then
+            BODY="${{ github.event.comment.body || '' }}"
+            PR_AUTHOR="${{ github.event.pull_request.user.login || '' }}"
+            if [[ "$PR_AUTHOR" == "dobby-bot-1" ]] || [[ "$BODY" == *"@dobby-bot-1"* ]]; then
+              SHOULD_NOTIFY=true
+            fi
+          fi
+
+          if [[ "$SHOULD_NOTIFY" != "true" ]]; then
+            echo "Skip notify: PR activation guard not met"
+            exit 0
+          fi
+
+          if [[ "$EVENT" == "issue_comment" ]]; then
+            if [[ "${{ github.event.issue.pull_request != null }}" == "true" ]]; then
+              TARGET_KIND="PR"
+              TARGET_NUM="${{ github.event.issue.number }}"
+            else
+              TARGET_KIND="Issue"
+              TARGET_NUM="${{ github.event.issue.number }}"
+            fi
+          else
+            TARGET_KIND="PR"
+            TARGET_NUM="${{ github.event.pull_request.number }}"
+          fi
+
+          MSG="GitHub event: ${{ github.event_name }} en ${{ github.repository }} ${TARGET_KIND} #${TARGET_NUM} por ${{ github.actor }}. Revisa y actúa según corresponda."
+          curl -fsS -X POST "${{ secrets.OPENCLAW_HOOK_URL }}" \
+            -H "Authorization: Bearer ${{ secrets.OPENCLAW_HOOK_TOKEN }}" \
+            -H "Content-Type: application/json" \
+            -d "{\"message\":\"${MSG}\",\"name\":\"GitHub\",\"agentId\":\"github-agent\",\"wakeMode\":\"now\",\"deliver\":true,\"channel\":\"telegram\",\"to\":\"439932893\"}"
+
+  notify-pr-conflicts:
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    runs-on: [self-hosted, linux, arm64, pi, hook]
+    steps:
+      - name: Detect conflicted PRs and notify OpenClaw
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          notify() {
+            local pr="$1"
+            local author="$2"
+            local url="$3"
+            local trigger="$4"
+            local msg="⚠️ Conflicto detectado en PR ${pr} de ${{ github.repository }} (autor: ${author}) [evento: ${trigger}] ${url}"
+            curl -fsS -X POST "${{ secrets.OPENCLAW_HOOK_URL }}" \
+              -H "Authorization: Bearer ${{ secrets.OPENCLAW_HOOK_TOKEN }}" \
+              -H "Content-Type: application/json" \
+              -d "{\"message\":\"${msg}\",\"name\":\"GitHub\",\"agentId\":\"github-agent\",\"wakeMode\":\"now\",\"deliver\":true,\"channel\":\"telegram\",\"to\":\"439932893\"}"
+          }
+
+          if [[ "${{ github.event_name }}" == "pull_request" ]]; then
+            pr="${{ github.event.pull_request.number }}"
+            state=$(gh api "repos/${{ github.repository }}/pulls/${pr}" --jq '.mergeable_state // "unknown"')
+            if [[ "$state" == "dirty" ]]; then
+              author=$(gh api "repos/${{ github.repository }}/pulls/${pr}" --jq '.user.login')
+              url=$(gh api "repos/${{ github.repository }}/pulls/${pr}" --jq '.html_url')
+              notify "#${pr}" "$author" "$url" "pull_request"
+            fi
+          else
+            gh api "repos/${{ github.repository }}/pulls?state=open&per_page=100" \
+              --jq '.[] | select((.mergeable_state // "") == "dirty") | [.number, .user.login, .html_url] | @tsv' \
+              | while IFS=$'\t' read -r pr author url; do
+                  [ -n "$pr" ] || continue
+                  notify "#${pr}" "$author" "$url" "push-main"
+                done
+          fi

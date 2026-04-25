@@ -1,0 +1,22 @@
+/* gui/components/particle/search_input.qss */
+
+QLineEdit#searchInput {
+    background: {background};
+    border: 1px solid {border};
+    border-radius: {radius_md}px;
+    padding: 8px 12px;
+    color: {text_primary};
+}
+
+QLineEdit#searchInput:focus {
+    border-color: {border_focus};
+}
+
+QLineEdit#searchInput:disabled {
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.3);
+}
+
+QLineEdit#searchInput::placeholder {
+    color: {placeholder};
+}

@@ -1,0 +1,26 @@
+/* gui/components/system/toolbar.qss */
+
+QWidget[role="surfaceAlt"] {
+    background-color: {surface_alt};
+}
+
+QPushButton[variant="tab"] {
+    background-color: transparent;
+    color: {text_muted};
+    border-radius: {radius_md}px;
+    border: 1px solid transparent;
+    padding: {space_xs} {space_md};
+    font-weight: {weight_medium};
+}
+
+QPushButton[variant="tab"]:hover {
+    color: {text_primary};
+    background-color: {surface_hover};
+    border-color: transparent;
+}
+
+QPushButton[variant="tab"]:checked {
+    color: {text_primary};
+    background-color: {surface_active};
+    border-color: {border_subtle};
+}
